@@ -1,0 +1,12 @@
+import Link from "next/link";
+import { Cloud, Gauge, IndianRupee, ShieldCheck, ArrowRight } from "lucide-react";
+import { Metric } from "@/components/metric";
+export default function Home() {
+  return <div className="mx-auto max-w-6xl space-y-8">
+    <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-[#102b4e] to-[#24608e] p-8 text-white shadow-soft md:p-12"><div className="max-w-2xl"><p className="text-sm font-semibold uppercase tracking-widest text-blue-200">ABES Cloud Hackathon 2026 · Problem 2</p><h1 className="mt-4 text-4xl font-bold md:text-5xl">Make smarter cloud decisions.</h1><p className="mt-4 leading-7 text-blue-100">Compare cloud service models, estimate monthly costs and simulate elastic scaling using the fictional ABES Cloud rate card.</p><Link href="/workload" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-[#102b4e]">Start workload estimate <ArrowRight size={18}/></Link></div></div>
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"><Metric label="Billing period" value="30 days" hint="720 hours per month"/><Metric label="Target utilization" value="70%" hint="Per instance"/><Metric label="Minimum instances" value="1" hint="At every hour"/><Metric label="Scale-up delay" value="1 hour" hint="New capacity starts next hour"/></div>
+    <div className="grid gap-5 md:grid-cols-3"><Feature icon={<Cloud/>} title="Cloud recommendation" text="Get explainable IaaS, PaaS or SaaS and deployment-model guidance."/><Feature icon={<IndianRupee/>} title="Cost comparison" text="Compare compute, storage and transfer costs for five infrastructure options."/><Feature icon={<Gauge/>} title="Elasticity simulator" text="Visualize hourly instance demand, scale-up delays, breaches and potential savings."/></div>
+    <div className="panel flex flex-col justify-between gap-4 p-6 md:flex-row md:items-center"><div><h2 className="text-xl font-bold">Transparent by design</h2><p className="mt-1 text-sm muted">Every price is simulated. No cloud resources are provisioned and no charges are made.</p></div><Link className="font-semibold text-blue-800" href="/how-we-decide">Explore decision rules →</Link></div>
+  </div>;
+}
+function Feature({icon,title,text}:{icon:React.ReactNode;title:string;text:string}){return <div className="panel p-5"><div className="mb-4 inline-flex rounded-xl bg-blue-50 p-3 text-blue-800">{icon}</div><h3 className="font-bold">{title}</h3><p className="mt-2 text-sm leading-6 muted">{text}</p></div>}
